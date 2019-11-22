@@ -688,3 +688,94 @@
 * Como mínimo cada nodo (excepto la raíz) tiene al menos m/z ramas.
 > * Un B-Tree gráficamente:
 
+### Árboles de expresión.
+
+* Una expresión es una secuencia de "tokens" (Componentes léxicos que siguen una estructura específica)
+* Operadores/palabras clave...
+* Un árbol de expresión es un árbol binario con las siguientes propiedades: ➝ Cada hoja es un operando.
+* Cada raíz son operadores.
+* Cada subárbol es una subexpresión.
+* Los compiladores usan árboles de expresión extensamente: a*(b+c)+d 
+* Para convertir el árbol o expresión, simplemente se debe recorrer el árbol con alguna de las siguientes formas:
+* Infijo (hijo izq, raiz, hijo derecha) 
+* Postfijo (izquierda, derecha, raíz) 
+* Pre-fijo (raíz, izquierda, derecha)
+    
+`infijo(nodo) {`
+
+` if(nodo!=null) {`
+
+`  if(nodo == operador) {`
+
+`   print '('`
+
+`  }`
+
+`  infijo(nodo.izq)`
+
+`  print nodo.valor`
+
+`  infijo(nodo.derecho)`
+
+`  if(nodo ==operador) {`
+
+`    print '('`
+
+`  }`
+
+` }`
+
+`...`
+
+> * ((x+y) * (a-b)) es equivalente al siguiente árbol:
+
+## Estructuras de datos generales
+
+* Los grafos son estructuras de datos generales aplicables en muchas áreas como Sociología,Química,Geografía,Criminología
+
+### Grafo 
+
+* Un grafo g agrupa entidades que representan conceptos.
+* Se compone de vértices/nodos que representan cada entidad y de aristas/arcos que representan
+* relaciones entre los nodos. Graph 1 G={V,A} v={1,2,6} A={(1,2), (2,1), (2,6), (6,2), (1,6), (6,1)}
+* Un grupo puede ser dirigido o no dirigido. El ejemplo anterior es un grafo no dirigido. El siguiente 
+* es un grafo dirigido. Graph 2 G={V,A} v={1,2,6} A={(1,2), (1,6), (2,6), (6,2)}
+* Los arcos pueden traer magnitud creando un grafo con peso.
+* El grado de un nodo es la cantidad de conexiones en los que participa. 
+* Por ejemplo: Cartago = 5
+
+### Grafo Dirigido
+
+* En un grafo dirigido hay grado saliente y entrante. Graph 4 Entrante(x) = 3 Saliente(x) = 2
+* Un camino P={V1, V2, V3,...,Vn}, es el conjunto de vértices que conectan V0 ➝ Vn
+* Un ciclo es un camino que empieza y termina en el mismo nodo.
+* Un grafo es un acíclico si no tiene ciclos.
+
+### DAG
+
+* Un DAG (directed acyclic graph) es un nodo dirigido sin ciclos. 
+* ¿Cómo se implementa un grafo?
+* Hay dos formas: ➝ Matriz de adyacencia. ➝ Listas de adyacencia. 
+* Matriz de adyacencia: Dado un grafo de n vértices, se construye una matriz nxn dónde cada elemento aij tiene uno de los siguientes valores. aij = 1 si hay arco de vi-vj, 0 si no. 
+* Si el grafo tuviera pesos, en vez de 1 se pondría el peso y en vez de 0, se pondría infinito.
+* Una lista de adyacencia es una lista enlazada donde cada elemento es un nodo de grafo. Cada elemento tiene una lista con las conexiones.
+* Elegir entre una y otra forma depende de: ➝ Algoritmos por aplicar. ➝ Densidad del grafo. ➝ Alta ➝ Matriz. ➝ Baja ➝ Lista. ¿Cómo se recorre un grafo?
+* Se recorre dese un nodo específico y hasta recorrer todos los nodos alcanzables.
+> * Recorrida por anchura. (Fifo) 
+> * Recorrida por profundidad (Lifo). 
+
+### Algoritmo de Warshall (Cierre transitivo)
+
+* Permite determinar si hay camino entre cualquier par de nodos del grafo.
+* Calcula la matriz de caminos de un grafo G de n vértices representado por la matriz de adyacencia A.
+* Define una secuencia de matrices, Pa, P1...,Pn. Los elementos de cada matriz Pn[i,j] tienen un cero si no hay camino, o 1 si hay camino de Vi a Vj a través de Vx.
+* .. Así sucesivamente hasa llegar a P5.
+
+### Algoritmo de camino más corto para todos los vértices.
+
+* Se podría aplicar dijkstra para todos los vértices, pero sería ineficiente.
+* El algoritmo de floyd-Warshall es más directo para calcular las rutas óptimas para todos los vertices.
+* El grafo se representa con la matriz de pesos. Si no hay arco/arista se considera infinito.
+* La vigonal es infinita.
+* Al igual que warshall, genera matrices de nxn. En cada paso, se incorpora un nuevo vértice y se evalúa sus rutas.
+* De igual forma, se generan n matrices de predecesores. 
