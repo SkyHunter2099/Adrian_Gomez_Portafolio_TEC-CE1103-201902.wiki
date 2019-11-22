@@ -1,1 +1,33 @@
-Welcome to the Adrian_Gomez_Portafolio_TEC-CE1103-201902 wiki!
+---
+
+## Estructuras de Datos I | Portafolio
+
+---
+
+![TEC](https://www.tec.ac.cr/sites/default/files/media/branding/logo-tec.png)
+
+---
+
+****Área Académica de Ingeniería en Computadores****
+
+****Programa de Licenciatura en Ingeniería en Computadores****
+
+****Curso: CE1103-201902****
+
+---
+
+**Profesor:**
+* Isaac Ramírez Herrera.
+
+---
+
+**Integrantes:**
+* Adrian Gomez Garro 2019219617
+
+---
+
+****Cartago, CR.****
+
+****II Semestre 2019.****
+
+---
