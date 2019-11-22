@@ -73,3 +73,618 @@
 * Ejemplos: Java,C++,Python,Javascript
 
 > Diagrama de los tipos primitivos y de referencia (Java)
+
+## Conceptos básicos de la programación orientada a objetos
+
+### Objetos:
+* Es abstracto. Se caracterizan por tener atributos y comportamiento. Todos los objetos son referencias. Todos los atributos deben ser por general privados.
+
+### Abstracción:
+* Modelar algo dependiendo de las características según del problema que tengo que solucionar, dejando de lado todo aquello innecesario o complejo.
+
+### Encapsulamiento:
+
+* Modificadores de Acceso:  Private,Public,Protected,Friendly (Default)
+* Ejemplo:
+
+`public class Persona(){`
+
+`private String nombre;`
+
+`public int edad;`
+
+`protected long ID;`
+
+`String Apellidos;`
+
+`}`
+
+### Herencia.
+
+> Ejemplo herencia
+
+* Se dan Override y polimorfismo.
+* Override: 
+
+`class Ave{ `
+
+`... `
+
+`public void volar(){`
+
+`_sys.out("Estoy volando"); }`
+
+`class Avestruz extends Ave{`
+
+`public int edad = 10; `
+
+`@Override `
+
+`public void volar(){`
+
+`_sys.out("No puedo volar"); }` 
+
+### Polimorfismo. 
+
+* Es parte del concepto de herencia.
+* Es la habilidad de tratar a un hijo como un padre.
+* Reemplazar comportamientos del padre.
+
+## Tema: Diagramas de clases y patrones de diseño
+
+### SDLS (Software Development Life Cicle)
+
+* Recopilación de requerimientos ➝ Análisis de requerimientos ➝ Diseño de software ➝ Implementación ➝ Pruebas ➝ Instalación y mantenimiento.
+* La ingeniería de software trata de crear código/software de calidad. El software de calidad puede ser determinado por varios aspectos como que sea funcionable, mantenible, reusable y que se ajuste al tiempo y presupuesto del proyecto.
+
+### Modelo Cascada: 
+
+* Condujo a la crisis del software en los 80. Se duraba mucho tiempo para entregar el producto y cuando se hacía el software ya no era necesario. Además por su estructuctura se tornaba casi imposible realizar cambios al proyecto, pues se tendría que devolver a etapas más tempranas, significando más dinero y tiempo invertido. Por otro lado, no existía una comumicación con el cliente de manera constante.
+
+### Modelo en espiral:
+
+* Se realizan entregables de manera constates lo que permite realizar cambios a lo largo del proyecto. Es iterativo incremental. Las formas más comunes de este modelo es el Rational Unified Process, sin embargo, fracasó. De este modelo sale el UML. 
+* Agile: Scrum, XP
+
+### Diseño Orientado a Objetos
+
+* Modelo para guiar el programador durante el proceso de diseño de software bajo el paradigma OO.
+* Provee un conjunto de principio para calificar que tan bien está el diseño de software.
+
+### Primera fase: Modelo Conceptual
+
+* Entender el dominio del problema y crear un modelo conceptual. Este modelo se puede hacer a criterio del diseñador.
+* Debe ser fácil de entender.
+* Story Board.
+* ¿Cómo calza el software en el cuadro completo?
+
+### Segunda fase: Análisis
+
+* Construir historias de usuario/requerimientos.
+* User stories siguen un formato: " yo como _rol quiero ser capaz de __acción__con el fin de objetivos
+* Se pueden crear prototipos para entender mejor el problema.
+
+### Tercera fase: Arquitectura
+
+* Definir la estructura de la solución para cumplir los requerimientos funcionales y de calidad.
+* Documentar las decisiones.
+
+### Cuarta fase: Diseño detallado
+
+* Construir de forma iterativa un diseño detallado del sistema a construir.
+* Pase 1: Identifique las clases.
+* Busque los sustantivos en las historias de usuario.
+* Algunos sustantivos se convertirán en clases. Otros se eliminarán y otros se unen.
+* Las clases deben tener una sola responsabilidad.
+* Paso 2: Identifique asociaciones.
+* Identificar cómo interactuán las clases entre sí.
+* Una asociación tiende a convertirse en una atributo.
+* Paso 3: Identifique atributos y métodos.
+
+### Patrones de diseño
+
+* Un patrón de diseño es una regularidad.
+* En el software hay regularidades o problemas recurrentes.
+* Reutilizar buenas soluciones es una buena práctica convencida por los ingenieros software. Basar nuevas soluciones en experiencias previos.
+
+### Patrón de diseño:
+
+* Solución general para un problema común en un contexto dado.
+* Es una buena práctica.
+* Son conocidos por muchos profesionales a nivel mundial.
+
+### Existen tres tipos de patrones de diseño:
+
+* Creacionales: Determinan cómo crear objetos.
+* Estructurales: Cómo usar objetos entre sí mediante composición.
+* De comportamiento: Cómo comunicar objetos sin componerlos directamente.
+
+### Patrones Factory: 
+
+* Crea una clase factory que crea objetos concretos mediante un selector. El caller no conoce las clases concretas.
+
+`interface Dog {`
+
+`void bark();`
+
+`}`
+
+`class Rottweiller implements Dog {`
+
+`public void bark() {`
+
+`}`
+
+`}`
+
+`class Poodle implements Dog {`
+
+`public void bark() {`
+
+`}`
+
+`}`
+
+`class Dog_Factory {`
+
+`public static Dog getDog(DogTyped d) {`
+
+`if (d==DogTyped.BIG){`
+
+`return new Rottweiller();`
+
+`} else if (d==DogTyped.SMALL) {`
+
+`return new Poddle();`
+
+`} else {`
+
+`throw new Exception("Unknown Dog typed");`
+
+`}`
+
+`}`
+
+`enum DogType {`
+
+`SMALL,`
+
+`BIG;`
+
+`}`
+
+### Facade: 
+
+* Crea una clase que funcione como fachada para un subsistema complejo. El caller interactúa con el facade y no como con el subsistema directamente.
+
+### Singleton: 
+
+* Patrón que permite restringir la instancanciación de una clase. Únicamente se puede instanciar una sola clase.
+
+`public class Singleton(){ `
+
+`private static Singleton instance = null;`
+
+`private Singleton(){`
+
+`}` 
+
+`public static synchronized Singleton getInstance(){ `
+
+`if(instance == null){ `
+
+`instance = new Singleton();` 
+
+`}` 
+
+`return instance;` 
+
+`} `
+
+`}`
+
+## Estructuras de datos lineales.
+
+### TDA:Tipos de datos abstractos
+
+* Fundamento matemático.
+
+### Tipos de estructuras de datos
+
+* Listas enlazadas ➝ Soporta operaciones como add, addFirst, addLast, remove, removeFirst.
+* Árboles.
+* Grafos.
+* Colas/pilas.
+* Set/Conjuntos
+* Maps/Diccionarios.
+* Array.
+
+### Array
+* Colección finita y bien definida de elementos de x tipo.
+* Cada elemento esta contiguo uno al otro en memoria.
+* int[] = new int[x]
+
+* Pros: Rápida lectura y escritura
+
+* Contras:
+* Inserción/Eliminación si no hay especies.
+* No puede crecer/decrecer en demanda.
+
+* Matrices.
+* Es un array multidimensional.
+* Tiene filas y columnas.
+
+### Listas Enlazadas
+
+* Estructura de datos dinámica
+* Crece o decrece por demanda
+* No está contigua en memoria
+* Lista secuencial de los elementos
+* Cada elemento es un nodo
+* Un nodo es un objeto compuesto por dos elementos:
+* EL valor que guarda un dato.
+* Referencia al siguiente elemento de la lista.
+* La lista tiene una referencia al primer elemento.
+* La referencia al primer elemento debe protegerse.
+* El último nodo apunta a null.
+
+`class Nodo {`
+
+`private int dato;`
+
+`private Nodo siguiente;`
+
+`public Nodo(int dato){`
+
+`this.dato = data;`
+
+`this.siguiente = null;`
+
+`}`
+
+`public class list {`
+
+`private nodo first;`
+
+`public list(){`
+
+`this.first = null;`
+
+`}`
+
+`public void addLast(int e){`
+
+`if(this.first==nulll){`
+
+`this.first = new Nodo(e);`
+
+`}else{`
+
+`Nodo current = this.first;`
+
+`while(current.next != null){`
+
+`current = current.next;`
+
+`} current = current.next;`
+
+`}`
+
+`}`
+
+### Listas Circulares
+
+* Es una lista en la que cada nodo tiene un sucesor y un predecesor. 
+* El sucesor del ¨último¨ es el ¨primero¨. 
+* El predecesor del ¨primero¨ es el ¨último¨.
+* Iniciando en cualquier nodo, se puede recorrer la lista completa. Dibujo.
+* El ¨first apunta al último elemento¨.
+* Son útiles cuando se necesita acceder rápidamente al inicio/fin de la lista.
+* El recorrido se detiene cuando el current es igual a first.
+
+### Pilas
+
+* Conjunto de elementos colocados sobre el otro.
+* Únicamente se puede acceder al último elemento insertado.
+* Siempre se inseta al final (El final se llama tope).
+* Naturaleza LIFO (Last input, first output).
+* Tiene 3 operaciones: Push: insertar n elemento en el tope. Pop: Eliminar el elemento en el tope. Peek: Ver el elemento en el tope.
+* Se puede implementar con listas o con Arrays.
+
+`Class Stack { `
+
+`private int maxsize; `
+
+`private Object[] Stackarray; `
+
+`private int topPosition = -1;`
+
+`void push(Object newObject) {`
+
+     `if(topPosition < maxsize) {`
+
+         `stackarray[++topPosition] = newObject;`
+
+     `}`
+
+ `}`
+
+`Object pop() {`
+
+ `return stackarray[topPosition--]; `
+
+`}`
+
+### Algorímos de Ordenamiendo 
+
+* Mantener listas de elementos ordenados es importante para facilitar las búsquedas. ➝ Una lista de elementos desordenados no permite realizar búsquedas de manera eficiente. ➝ Hay muchos algoritmos de ordenamiento.
+* La meta es encontrar algoritmos cada vez más eficientes.
+
+### Selection Sort
+
+* Consiste en buscar el menor elemento, sacarlo de la lista, ponerlo en otra y repetir hasta que la lista original esté vacía.
+* Este enfoque es costoso en términos de espacio.
+* Se puede mejorar.
+
+`static void selectSort() {`
+
+` int end = size-1;`
+
+` for(int current=0; current < end; current ++) {`
+
+` swap(current, minimo(current,end));`
+`}`
+`}`
+
+
+### Buble Sort
+
+* Consiste en "empujar" el mayor hacia el final de la lista.
+* Únicamente se compara el elemento adyacente.
+
+### Insertion Sort
+
+* La lista se divide en dos partes. 
+* Elementos Ordenados.
+* Elementos Desordenados.
+* El algoritmo saca el primer elemento de la lista desordenada y lo inserta en la lista ordenada.
+* No existe dos listas apartes, la división es "lógica".
+* Al insertar en la lista ordenada, se van corriendo los elementos hasta encontrar la posición que le corresponde al elemento por insertar.
+
+`void insertionSort(int[])A {`
+
+ `int in = 0;`
+
+ `int out = 0; `
+
+ `for(out=1; out < Alenght; out++) {`
+
+ `int temp = A[out];`
+
+ `in = out; `
+
+ `while(in > 0 && A[in-1]>=temp) {`
+
+   `A[in]=A[in-1]; --in; `
+
+ `}`
+
+ `A[in]=temp `
+
+ `} `
+
+`}`
+
+
+### Merge Sort 
+
+* Parte el array en dos. 
+* Llama recursivamente en cada mitad. 
+* Cuando la recursión llega a array de un elemento, se devuelve y empieza a unir un orden cada subarray.
+
+### Quick Sort
+
+* El más popular de los algoritmos de ordenamiento.
+* El más rápido en la mayoría de clases.
+* Particiona el arreglo en dos y se llaman recursivamente en cada mitad.
+* El paso inicial es calcular el pivote. El pivote es el elemento central del arreglo.
+* Internamente compara los elementos previos y posteriores al pivote contra el valor del pivote.
+* Hace swap a los elementos para colocarlos en la mitad que le corresponde.
+* Cuando los indeces se cruzan, se recorre en cada mitad.
+
+### Radix Sort
+
+* Utiliza un enfoque distinto al resto de algoritmos de ordenamiento vistos hasta el momento.
+* Los algoritmos vistos consideran la llave (el elemento de la lista) como una unidad indivisible. 
+* Por ejemplo 100 se considera como el número 100.
+* Sin embargo, Radix Sort divide la llave en cada uno de sus dígitos y ordena por cada uno de estos.
+* Radix = base/raiz del sistema numérico.
+* Si se ordenan números en base 10, radix = 10
+* Si se ordenan números en base 2, radix =2
+
+### Binary Search
+
+*Busca un elemento en una lista/array ordenado.
+*Compara el elemento central del array contra el elemento buscado.
+*Si el central == buscado, termina. sino:
+*Central > buscado, se busca en la mitad inferior
+*Central > buscado, se busca en la mitad superior
+
+### Tema: Árboles Binarios.
+
+*Un árbol es una estructa de datos jerárquica, es decir, la forma en la que se conectan los elementos permite identificar niveles de importancia.
+*Los árboles se componene de nodos. Cada nodo contiene un dato y una o más referencias a otros nodos.
+*En un árbol binario, cada nodo tiene a lo sumo dos nodos.
+*Existen árboles binarios N-arios, en los que los nodos pueden tener más de dos nodos.
+> *Estructura básica de un árbol binario:
+
+* ¿Cómo se define un nodo en Java?
+ 
+`class Nodo {`
+
+`int element;`
+
+`Nodo right;`
+
+`Nodo left;`
+
+`}`
+
+* ¿Cómo se define el árbol? 
+
+`class BST {`
+
+`Nodo root = null;`
+
+`boolean isEmpty(){`
+
+`return root == null;`
+
+`}`
+
+`}`
+
+* ¿Cómo se busca en el árbol?
+
+`boolean contains(int e){`
+
+`return this.contains(e, root);`
+
+`}`
+
+`private boolean contains(int element; Nodo current){`
+
+`if(current == null){`
+
+`return false;`
+
+`} else if (element < current.element){`
+
+`return contains(e, current.left);`
+
+`}else if(element > current.right){`
+
+`return constains(e, current.right);`
+
+`}else{`
+
+`return true;`
+
+`}`
+
+`}`
+
+* ¿Cómo se elimina un elemento en el árbol?
+
+* Hay tres posibles escenarios: 
+* Si el nodo que se elimina es un hijo:
+* En este caso simplemente se "rota" la referencia. 
+* Si el nodo por eliminar tiene un solo hijo.
+* En este caso, se salta el nodo por eliminar y su hijo lo remplaza.
+* Si el nodo por eliminar tiene dos hijos. En este caso:
+* Se busca el elemento menor en el subárbol derecho o el mayor en el subárbol izquierdo.
+* Se copia el elemento encontrado en 1 el nodo por eliminar.
+* Se ejecuta el proceso de eliminación a partir de la posición en la que se copió el elemento encontrado en 1.
+
+`private Nodo remove(int e; Nodo c){`
+
+`if(nodo == null){`
+
+`return null;`
+
+`}`
+
+`if (e < c.value){`
+
+`c. left = remove(e, c.left);`
+
+`}`
+
+`else if(e > c.value){`
+
+`c.right = remove(e, c.right);`
+
+`}`
+
+`else if(c.left != null && c.right != null){`
+
+`c.value = findmin(c.right).value;`
+
+`c = c.right = remove(c.value. c.right);`
+
+`}else{`
+
+`c. left != null ? c.left : c.right;`
+
+`}`
+
+`return c;`
+
+`}`
+
+* ¿Cómo encontrar el mayor/menor?
+
+`public Nodo findMin(){`
+
+`return this.findmin(this.root);`
+
+`}`
+
+`private Nodo findMin(Nodo current){`
+
+`if(current==null){`
+
+`return null;`
+
+`}else if(current.left==null){`
+
+`return current;`
+
+`}else {`
+
+`return findMin(current.left);`
+
+`}`
+
+`}`
+
+> * ¿Cómo se incerta...?
+
+### Árboles AVL
+
+* Uno de los supuestos de los árboles es que proveen búsquedas rápidas.
+* Dependiendo del orden de inserción se puede obtener un árbol binario degenerado:
+* ¿Qué sucede en este caso? Se pierde la rapidez para buscar y se reduce a una búsqueda secuencial.
+* AVL significa Adelson-Velskii-Landis.
+* Es un árbol binario de búsqueda con una combinación de balance para asegurar que la búsqueda sea óptima.
+* La altura a la izquierda no puede diferir en más de 1 con respecto a a la derecha.
+* Niveles de un árbol.
+* La altura de un árbol es el nivel máximo + 1.
+* Cada nodo tiene el factor de balance como atributo. 
+
+* ¿Cómo se inserta en un AVL?
+
+* Igual que en un BTS.
+* Puede resultar en una violación de balance.
+* En caso de violación. se aplica una rotación.
+* Hay varios casos.
+* El balance en cada nodo no puede difererir en -1,0,1.
+
+### Árboles B
+
+* Sean árboles n-arios (de más de 2 hijos).
+* Optimizados para estar almacenados en el disco. Los árbolesvitos hasta el momento asumen están en memoria completamente.
+* No es factible hacer
+* El problema de tener una estructura en disco es la latencia asociada a ésta.
+* Los discos son sumamente lentos en comparación a la memoria principal.
+* Los B-Trees están optimizados para no tener tantas operaciones en el disco.
+* Los B-Tree reducen la profundidad del árbol.
+* Siempre está balanceado.
+* Los nodos se llaman páginas.
+* A excepción de la raíz, los nodos siempre están edio llenos.
+* Un B-Tree de orden m tiene lassiguientes características.
+* Todos las hojas están en el mismo nivel.
+* Todos los nodos tienen a lo sumo m ramas (y m-1 llaves)
+* Como mínimo cada nodo (excepto la raíz) tiene al menos m/z ramas.
+> * Un B-Tree gráficamente:
+
